@@ -384,8 +384,36 @@ a.sim-note{display:block;color:var(--dourado);font-weight:600}
 .retail a:hover{text-decoration:underline}
 @media (max-width:900px){.sim-layout{grid-template-columns:1fr}}
 
+/* ---------- avaliações ---------- */
+.reviews{padding:clamp(80px,10vw,140px) 0;overflow:hidden;background:var(--preto)}
+.reviews .head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:28px}
+.reviews h2{font-size:clamp(38px,5.4vw,76px);margin-top:16px;max-width:16ch}
+.score{display:flex;align-items:center;gap:16px}
+.score .big{font-size:clamp(64px,7vw,96px);font-weight:900;line-height:.9;color:var(--dourado);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.score .stars{color:var(--laranja);letter-spacing:3px;font-size:20px}
+.score small{display:block;font-size:14px;color:var(--fg-on-ink-muted);margin-top:4px}
+.score small b{color:#fff;font-weight:700}
+.rev-rows{display:grid;gap:14px;margin:0 calc(-1*var(--gutter))}
+.rev-row{overflow:hidden;position:relative;cursor:grab;user-select:none}
+.rev-row.dragging{cursor:grabbing}
+.rev-track{display:flex;gap:14px;width:max-content;padding:4px 0;will-change:transform}
+.rev{flex:none;width:min(84vw,380px);padding:22px 22px 20px;border-radius:20px;background:#fff;color:var(--fg);display:grid;gap:12px;align-content:start;position:relative}
+.rev::after{content:"";position:absolute;inset:8px;border-radius:12px;border:1.5px dashed var(--dourado);pointer-events:none}
+.rev .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rev .stars{color:var(--magenta);letter-spacing:2px;font-size:15px}
+.rev .user{font-weight:700;font-size:14px}
+.rev .var{font-size:12.5px;color:var(--fg-muted);font-weight:400}
+.rev blockquote{margin:0;font-size:16px;line-height:1.45;font-weight:700}
+.rev blockquote::before{content:"“";color:var(--vinho)}
+.rev blockquote::after{content:"”";color:var(--vinho)}
+.rev .img{border-radius:10px;overflow:hidden;aspect-ratio:16/9}
+.rev .img img{width:100%;height:100%;object-fit:cover}
+.rev .src{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-muted)}
+.reviews .cta-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+@media (max-width:900px){.reviews .head{grid-template-columns:1fr}.rev-row.r2{display:none}}
+
 /* ---------- FAQ ---------- */
-.faq{padding:clamp(24px,3vw,48px) 0 clamp(80px,10vw,140px);position:relative}
+.faq{padding:clamp(80px,10vw,140px) 0;position:relative}
 .faq-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,72px)}
 .faq h2{font-size:clamp(38px,5.4vw,72px);margin-top:16px}
 .faq .lead{margin-top:18px}
@@ -464,6 +492,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
       <li><a href="#produtos">Produtos</a></li>
       <li><a href="#processo">Processo</a></li>
       <li><a href="#condicoes">Condições</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
       <li><a href="#faq">Dúvidas</a></li>
     </ul>
     <a class="btn wa" href="#" data-wa="Olá, Okto! Quero um orçamento de bonés bordados no atacado." target="_blank" rel="noopener"><svg class="wa-ic"><use href="#i-wa"/></svg><span>Pedir orçamento</span></a>
@@ -764,6 +793,29 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- ========== AVALIAÇÕES ========== -->
+<section class="reviews on-ink twill" id="avaliacoes">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="eyebrow rv">Não somos nós que estamos dizendo</span>
+        <h2 class="display rv d1">Quem comprou, <i>aprovou.</i></h2>
+      </div>
+      <div class="score rv d2">
+        <div class="big">4,9</div>
+        <div><div class="stars" aria-label="4,9 de 5 estrelas">★★★★★</div><small><b>330 avaliações</b> na Shopee</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="rev-rows">
+    <div class="rev-row r1" data-dir="-1"><div class="rev-track"></div></div>
+    <div class="rev-row r2" data-dir="1"><div class="rev-track"></div></div>
+  </div>
+  <div class="wrap cta-row rv">
+    <a class="btn gold lg" href="#" data-wa="Olá, Okto! Vi as avaliações e quero um orçamento de bonés bordados no atacado." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Peça o seu também</a>
+  </div>
+</section>
+
 <!-- ========== FAQ ========== -->
 <section class="faq twill" id="faq">
   <svg class="tent" viewBox="0 0 400 300" fill="none" stroke="#E5E5E6" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M-20 290c60-40 90-120 140-130s60 70 110 60 60-110 120-120"/><path d="M-30 240c70-30 110-90 160-100s70 50 120 40 60-80 130-90"/><path d="M-10 300c40-70 60-160 130-170s60 90 120 80 60-130 150-140"/></svg>
@@ -845,6 +897,15 @@ const MODELS = {
     cores:[ {id:'rosa-pink',nome:'Rosa pink',hex:'#E0287B'}, {id:'rosa-claro',nome:'Rosa claro',hex:'#F6B5C8',verso:true}, {id:'cinza',nome:'Cinza',hex:'#8E8E93',verso:true}, {id:'verde',nome:'Verde limão',hex:'#B5F03A'}, {id:'preta',nome:'Preto',hex:'#1C1A1E',recolor:true} ] },
 };
 const imgOf = (m, c, verso) => `img/cat/${m}-${c.id}${verso ? '-verso' : ''}.webp`;
+
+/* Avaliações reais da Shopee (usuário mascarado, variação, texto fiel).
+   Para adicionar: copie um item. img é opcional (print/foto do cliente). */
+const REVIEWS = [
+  { user:'j*****_', var:'Off-white', estrelas:5, texto:'Ficou exatamente como eu queria, até mais bonito pessoalmente. […] o bordado tem um acabamento impecável' },
+  { user:'t*****a', var:'Verde', estrelas:5, texto:'Antes mesmo de realizar a compra tiraram todas as minhas dúvidas […] Era exatamente o q eu queria!' },
+  { user:'a*****a', var:'Marrom', estrelas:5, texto:'Bordado de qualidade, não parece que vai desfazer com pouco tempo' },
+  { user:'m*****s', var:'Azul', estrelas:5, texto:'Top! Vale cada centavo! Produto de qualidade. Vendedor atencioso e entrega bem antes do prazo' },
+];
 
 /* ============================================================ */
 document.documentElement.classList.add('js');
@@ -1002,6 +1063,26 @@ form.addEventListener('submit', e => {
   const fb = $('#simFallback'); fb.href = url; fb.hidden = false;
   const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
 });
+
+/* ---- avaliações: duas linhas em marquee com arrasto ---- */
+(() => {
+  const card = r => `<article class="rev"><div class="top"><span class="stars" aria-label="${r.estrelas} de 5 estrelas">${'★'.repeat(r.estrelas)}${'☆'.repeat(5-r.estrelas)}</span><span class="user">${r.user}</span><span class="var">Variação: ${r.var}</span></div><blockquote>${r.texto}</blockquote>${r.img ? `<div class="img"><img src="${r.img}" alt="Foto enviada pelo cliente" loading="lazy"></div>` : ''}<span class="src">Compra verificada · Shopee</span></article>`;
+  const rows = $$('.rev-row');
+  rows.forEach((row, i) => {
+    const list = i ? [...REVIEWS].reverse() : REVIEWS; const track = $('.rev-track', row);
+    let html = list.map(card).join(''); while ((html.match(/<article/g)||[]).length < 8) html += list.map(card).join('');
+    track.innerHTML = html + html; /* duplicado para loop contínuo */
+    if (reduce) return;
+    let x = 0, dir = +row.dataset.dir, paused = false, down = false, sx = 0, startX = 0, speed = .45;
+    const half = () => track.scrollWidth / 2;
+    const norm = () => { const h = half(); if (x <= -h) x += h; if (x > 0) x -= h; };
+    const loop = () => { if (!paused && !down) { x += dir * speed; } norm(); track.style.transform = `translate3d(${x}px,0,0)`; requestAnimationFrame(loop); }; loop();
+    row.addEventListener('mouseenter', () => paused = true); row.addEventListener('mouseleave', () => paused = false);
+    row.addEventListener('pointerdown', e => { down = true; sx = e.clientX; startX = x; row.classList.add('dragging'); row.setPointerCapture(e.pointerId); });
+    row.addEventListener('pointermove', e => { if (down) x = startX + (e.clientX - sx); });
+    const up = () => { down = false; row.classList.remove('dragging'); }; row.addEventListener('pointerup', up); row.addEventListener('pointercancel', up);
+  });
+})();
 
 /* ---- copiar telefone ---- */
 $('#copyPhone').addEventListener('click', async () => { const b = $('#copyPhone');
