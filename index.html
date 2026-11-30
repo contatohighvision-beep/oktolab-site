@@ -859,7 +859,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
       <a class="btn wa lg" href="#" data-wa="Olá, Okto! Quero um orçamento de bonés bordados no atacado." target="_blank" rel="noopener"><svg class="wa-ic"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
       <a class="btn ghost lg" href="https://www.instagram.com/useoktolab/" target="_blank" rel="noopener">@useoktolab</a>
     </div>
-    <div class="phone rv d4"><span id="phoneTxt">+55 32 99857-1508</span><button type="button" id="copyPhone">copiar</button></div>
+    <div class="phone rv d4"><span id="phoneTxt">+55 32 8426-9581</span><button type="button" id="copyPhone">copiar</button></div>
   </div>
   <img class="final-masc" src="img/brand/polvo-outline.webp" alt="">
 </section>
@@ -886,7 +886,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 /* ============================================================
    DADOS — edite aqui
    ============================================================ */
-const WA_NUMBER = '5532998571508';
+const WA_NUMBER = '553284269581';
 
 /* Catálogo: 4 modelos, uma foto de estúdio por cor (img/cat/*.webp).
    recolor:true = cor sem foto real; versão digital feita a partir da foto de outra cor (aprovar ou trocar). */
@@ -1094,7 +1094,7 @@ form.addEventListener('submit', e => {
 
 /* ---- copiar telefone ---- */
 $('#copyPhone').addEventListener('click', async () => { const b = $('#copyPhone');
-  try { await navigator.clipboard.writeText('+55 32 99857-1508'); b.textContent='copiado ✓'; } catch { const r=document.createRange(); r.selectNodeContents($('#phoneTxt')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent='selecione e copie'; }
+  try { await navigator.clipboard.writeText('+55 32 8426-9581'); b.textContent='copiado ✓'; } catch { const r=document.createRange(); r.selectNodeContents($('#phoneTxt')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent='selecione e copie'; }
   setTimeout(() => b.textContent='copiar', 1800); });
 
 /* ---- WhatsApp flutuante ---- */
